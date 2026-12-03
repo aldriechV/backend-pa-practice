@@ -58,18 +58,22 @@ app.get("/deployments/:id", async (req, res) => {
 //POST Deployment
 app.post("/deployments", async (req, res) => {
     try {
-        const { project_name } = req.body;
+        const { projectName } = req.body;
 
         //SQL queries are used now because we're storing the data in PostgreSQL instead of memory
         const result = await pool.query(
-            `INSERT INTO deployments (project_name)
+            `INSERT INTO deployments (projectName)
              VALUES ($1)
              RETURNING *`,
-            [project_name] //should be capital case instead of snake case, but we are using snake case because it is the convention for PostgreSQL
+            [projectName] //should be capital case instead of snake case, but we are using snake case because it is the convention for PostgreSQL
         );
 
         //Missing a 400 error code
-
+        if (!projectName) { 
+            return res.status(404).json({
+                error: "Project name is required"
+            });
+        }
 
         // Success status code
         res.status(201).json(result.rows[0]);
