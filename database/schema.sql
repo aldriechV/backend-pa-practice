@@ -2,8 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict oxl8O2AgnMHPcl9gqKQwqErfxb9q1vIkwVAdkKdpBIODGfCcIkgZ4IAUgOjL5OW
-
 -- Dumped from database version 18.4
 -- Dumped by pg_dump version 18.4
 
@@ -55,6 +53,4 @@ ALTER TABLE ONLY public.deployments
 --
 -- PostgreSQL database dump complete
 --
-
-\unrestrict oxl8O2AgnMHPcl9gqKQwqErfxb9q1vIkwVAdkKdpBIODGfCcIkgZ4IAUgOjL5OW
 
